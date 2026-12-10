@@ -4,10 +4,7 @@ const User = require("../models/User");
 const protect = async (req, res, next) => {
     const authorization = req.headers.authorization;
 
-    if (
-        !authorization ||
-        !authorization.startsWith("Bearer ")
-    ) {
+    if (!authorization || !authorization.startsWith("Bearer ")) {
         return res.status(401).json({
             success: false,
             message: "Authentication token required"
@@ -15,7 +12,6 @@ const protect = async (req, res, next) => {
     }
 
     const token = authorization.split(" ")[1];
-
     let decoded;
 
     try {
@@ -41,9 +37,7 @@ const protect = async (req, res, next) => {
                 message: "User not found"
             });
         }
-
         req.user = user;
-
         next();
 
     } catch (error) {
