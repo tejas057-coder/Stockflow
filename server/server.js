@@ -4,11 +4,15 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
+// Database
 const connectDB = require("./config/db");
+
+// Import routes
 const authRoutes = require("./routes/authRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const productRoutes = require("./routes/productRoutes");
-
+const stockRoutes = require("./routes/stockRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -19,18 +23,22 @@ app.use(cors({
 
 app.use(express.json());
 
-// Test route
+// Health check
 app.get("/", (req, res) => {
     res.json({
+        success: true,
         message: "StockFlow API is running"
     });
 });
 
-// Authentication routes
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
-// Handle unknown routes
+app.use("/api/stock-movements", stockRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+
+// Unknown routes
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -42,7 +50,8 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
     console.error(err.message);
 
-    const status = err.type === "entity.parse.failed" ? 400 : 500;
+    const status =
+        err.type === "entity.parse.failed" ? 400 : 500;
 
     res.status(status).json({
         success: false,
@@ -54,7 +63,9 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
+// Start server
 const startServer = async () => {
+
     if (!process.env.JWT_SECRET) {
         console.error("JWT_SECRET is missing");
         process.exit(1);
