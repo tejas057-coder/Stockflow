@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <main>
+      <header>
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Monitor stock levels and recent activity.</p>
+        </div>
+        <button id="menu" class="secondary" type="button">Menu</button>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="metrics" class="metrics">Loading inventory…</section>
+      <section class="panel">
+        <h2>Low stock alerts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Quantity</th>
+                <th>Reorder level</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lowStock">
+              <tr>
+                <td colspan="5">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Recent movements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Change</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recent">
+              <tr>
+                <td colspan="4">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

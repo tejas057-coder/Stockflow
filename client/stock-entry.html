@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stock entry | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <main>
+      <header>
+        <div>
+          <h1>Stock entry</h1>
+          <p class="subtitle">Manage your inventory efficiently.</p>
+        </div>
+        <button id="menu" class="secondary" type="button">Menu</button>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section class="panel">
+        <form id="stockForm">
+          <div class="form-grid">
+            <label
+              >Movement type<select id="type">
+                <option value="in">Stock in</option>
+                <option value="out">Stock out</option>
+                <option value="adjustment">Adjustment</option>
+              </select></label
+            ><label
+              >Product<select id="product" required>
+                <option value="">Select product</option>
+              </select></label
+            ><label
+              >Quantity change<input
+                id="quantity"
+                type="number"
+                step="1"
+                min="1"
+                required /></label
+            ><label
+              >Movement date<input
+                id="date"
+                type="datetime-local"
+                required /></label
+            ><label>Reference<input id="reference" maxlength="100" /></label>
+          </div>
+          <p id="preview" class="muted"></p>
+          <label
+            >Reason / note<textarea id="reason" maxlength="500"></textarea>
+          </label>
+          <p class="muted">
+            Adjustments accept positive or negative quantities and require a
+            reason.
+          </p>
+          <button type="submit" id="record" disabled>Record movement</button>
+        </form>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/stock.js"></script>
+  </body>
+</html>

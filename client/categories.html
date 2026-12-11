@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Categories | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <main>
+      <header>
+        <div>
+          <h1>Categories</h1>
+          <p class="subtitle">Manage your inventory efficiently.</p>
+        </div>
+        <button id="menu" class="secondary" type="button">Menu</button>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section class="panel">
+        <h2>Add / edit category</h2>
+        <form id="categoryForm">
+          <div class="form-grid">
+            <label>Name<input id="name" required maxlength="100" /></label
+            ><label
+              >Description<input id="description" maxlength="500"
+            /></label>
+          </div>
+          <div class="actions">
+            <button type="submit" id="save">Save category</button
+            ><button type="button" id="cancel" class="secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categories">
+              <tr>
+                <td colspan="3">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/categories.js"></script>
+  </body>
+</html>

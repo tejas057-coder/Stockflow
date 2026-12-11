@@ -18,7 +18,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5500"
+    origin: process.env.CLIENT_URL || "http://localhost:5501"
 }));
 
 app.use(express.json());

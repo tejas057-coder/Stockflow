@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign in | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="login">
+    <section class="panel">
+      <h1>StockFlow</h1>
+      <p class="subtitle">Sign in to your inventory workspace.</p>
+      <div id="message" role="status"></div>
+      <form id="loginForm">
+        <label
+          >Email<input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required /></label
+        ><label
+          >Password<input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><button type="submit">Sign in</button>
+      </form>
+    </section>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

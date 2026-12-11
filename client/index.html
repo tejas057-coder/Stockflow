@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>StockFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <script>
+      location.replace(
+        sessionStorage.getItem("token") ? "dashboard.html" : "login.html",
+      );
+    </script>
+    <a href="login.html">Sign in to StockFlow</a>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product details | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <main>
+      <header>
+        <div>
+          <h1>Product details</h1>
+          <p class="subtitle">Manage your inventory efficiently.</p>
+        </div>
+        <button id="menu" class="secondary" type="button">Menu</button>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section class="panel">
+        <form id="productForm">
+          <div class="form-grid">
+            <label
+              >Product name<input id="name" required maxlength="150" /></label
+            ><label>SKU<input id="sku" required maxlength="50" /></label
+            ><label
+              >Category<select id="category" required>
+                <option value="">Select category</option>
+              </select></label
+            ><label
+              >Unit price (₹)<input
+                id="price"
+                type="number"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label id="opening"
+              >Opening quantity<input
+                id="quantity"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required /></label
+            ><label
+              >Reorder level<input
+                id="reorder"
+                type="number"
+                min="0"
+                step="1"
+                value="10"
+                required
+            /></label>
+          </div>
+          <label
+            >Description<textarea id="description" maxlength="1000"></textarea>
+          </label>
+          <p class="muted">
+            Stock changes for existing products must use Stock entry.
+          </p>
+          <div class="actions">
+            <button type="submit" id="save" disabled>Save product</button
+            ><a class="button secondary" href="products.html">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/product-form.js"></script>
+  </body>
+</html>

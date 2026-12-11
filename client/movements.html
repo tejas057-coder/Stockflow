@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Movement history | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <main>
+      <header>
+        <div>
+          <h1>Movement history</h1>
+          <p class="subtitle">Manage your inventory efficiently.</p>
+        </div>
+        <button id="menu" class="secondary" type="button">Menu</button>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section class="panel">
+        <form id="filters" class="toolbar">
+          <label
+            >Product<select id="product">
+              <option value="">All products</option>
+            </select></label
+          ><label
+            >Type<select id="type">
+              <option value="all">All types</option>
+              <option value="IN">Stock in</option>
+              <option value="OUT">Stock out</option>
+              <option value="ADJUSTMENT">Adjustment</option>
+            </select></label
+          ><label>From<input id="from" type="date" /></label
+          ><label>To<input id="to" type="date" /></label
+          ><button type="submit">Apply filters</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Change</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Reason</th>
+                <th>Reference</th>
+                <th>User</th>
+              </tr>
+            </thead>
+            <tbody id="movements">
+              <tr>
+                <td colspan="9">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/movements.js"></script>
+  </body>
+</html>
