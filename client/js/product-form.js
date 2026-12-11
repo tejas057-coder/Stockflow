@@ -13,19 +13,12 @@ run(async () => {
         );
 
         $("name").value = p.name;
-
         $("sku").value = p.sku;
-
         $("category").value = p.categoryId?._id || p.categoryId;
-
         $("price").value = p.unitPrice;
-
         $("reorder").value = p.reorderLevel;
-
         $("description").value = p.description || "";
-
         $("opening").hidden = true;
-
         $("quantity").disabled = true;
     }
 

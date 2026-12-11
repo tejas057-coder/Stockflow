@@ -75,8 +75,10 @@ $("type").addEventListener("change", () => {
 });
 
 $("product").addEventListener("change", preview);
-
 $("quantity").addEventListener("input", preview);
+
+
+
 
 bindForm("stockForm", async () => {
 
